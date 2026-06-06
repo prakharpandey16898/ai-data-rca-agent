@@ -1,0 +1,23 @@
+Issue: shift_code is null
+
+Context:
+Workforce management dataset where shift_code is missing for some employees.
+
+Cause:
+LEFT JOIN with dimension table failed due to missing emp_id or mismatch.
+
+Fix:
+- Ensure all employee IDs exist in dimension table
+- Validate join condition
+- Consider INNER JOIN if required
+
+SQL Fix:
+SELECT *
+FROM fact_table f
+LEFT JOIN dim_shift d
+ON f.emp_id = d.emp_id
+WHERE d.shift_code IS NOT NULL
+
+PySpark Fix:
+df = df.join(dim_shift_df, "emp_id", "left")
+df = df.filter(df.shift_code.isNotNull())

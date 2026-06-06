@@ -1,0 +1,6 @@
+emp_id,shift_code,login_time,logout_time,process
+101,,09:00,18:00,Sales
+102,A,10:00,19:00,Support
+103,,09:30,18:30,Sales
+104,B,11:00,20:00,Support
+105,,09:15,18:15,Sales
